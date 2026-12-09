@@ -21,7 +21,7 @@
 
 ### <code>jangirgrv@github ~ $ ./links.sh</code>
 
-**DevOps Engineer | Cloud (AWS, Azure, GCP) | Linux & CI/CD**
+**DevOps Engineer | Cloud (AWS, Azure) | Linux & CI/CD**
 
 [![GITHUB](https://img.shields.io/badge/GITHUB-JANGIRGRV-161b22?style=flat-square&logo=github&logoColor=white)](https://github.com/jangirgrv)
 
