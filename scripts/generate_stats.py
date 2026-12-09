@@ -46,6 +46,9 @@ def fetch_calendar():
     with urllib.request.urlopen(req) as resp:
         data = json.loads(resp.read().decode("utf-8"))
 
+    if "errors" in data:
+        raise RuntimeError(f"GraphQL error: {data['errors']}")
+
     cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
     days = []
     for week in cal["weeks"]:
@@ -85,7 +88,7 @@ def compute_metrics(days):
 
     def fmt_date(d_str):
         if not d_str:
-            return "-"
+            return "\u2014"
         dt = datetime.datetime.strptime(d_str, "%Y-%m-%d")
         return dt.strftime("%b %-d") if os.name != "nt" else dt.strftime("%b %#d")
 
@@ -123,6 +126,9 @@ def compute_metrics(days):
         if ym in month_map:
             month_map[ym][2] += cnt
 
+    date_start = filtered[0][0] if filtered else ""
+    date_end = filtered[-1][0] if filtered else ""
+
     return {
         "current_streak": current_streak,
         "longest_streak": best_streak,
@@ -133,11 +139,15 @@ def compute_metrics(days):
         "active_pct": active_pct,
         "best_day_cnt": best_day_cnt,
         "best_day_date": fmt_date(best_day_date) if best_day_date else "\u2014",
+        "best_day_iso": best_day_date or "\u2014",
         "avg_active": avg_active,
         "months": months,
+        "date_start": date_start,
+        "date_end": date_end,
+        "filtered_days": filtered,
     }
 
-def render_svg(m):
+def render_stats_svg(m):
     user_esc = html.escape(USERNAME)
     bars_svg = []
     max_val = max([x[2] for x in m["months"]] + [1])
@@ -210,12 +220,101 @@ def render_svg(m):
 </svg>
 """
 
+def render_heatmap_svg(m):
+    user_esc = html.escape(USERNAME)
+    day_map = {dt: cnt for dt, cnt in m["filtered_days"]}
+    if not m["filtered_days"]:
+        return render_stats_svg(m)
+
+    first_dt = datetime.datetime.strptime(m["filtered_days"][0][0], "%Y-%m-%d").date()
+    last_dt = datetime.datetime.strptime(m["filtered_days"][-1][0], "%Y-%m-%d").date()
+    # Align start to Sunday
+    offset_sun = (first_dt.weekday() + 1) % 7
+    grid_start = first_dt - datetime.timedelta(days=offset_sun)
+    total_days_span = (last_dt - grid_start).days + 1
+    num_weeks = (total_days_span + 6) // 7
+
+    cell = 11
+    gap = 3
+    step = cell + gap
+    origin_x = 58
+    origin_y = 84
+
+    palette = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+    max_c = max([m["best_day_cnt"], 1])
+
+    rects = []
+    month_labels = []
+    seen_months = set()
+
+    for w in range(num_weeks):
+        x = origin_x + w * step
+        wk_date = grid_start + datetime.timedelta(days=w * 7)
+        ym = wk_date.strftime("%Y-%m")
+        if ym not in seen_months and wk_date <= last_dt:
+            seen_months.add(ym)
+            month_labels.append(
+                f'<text x="{x}" y="72" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{wk_date.strftime("%b")}</text>'
+            )
+        for d in range(7):
+            cur = grid_start + datetime.timedelta(days=w * 7 + d)
+            if cur > last_dt:
+                continue
+            y = origin_y + d * step
+            cnt = day_map.get(cur.strftime("%Y-%m-%d"), 0)
+            if cnt == 0:
+                lvl = 0
+            else:
+                ratio = cnt / max_c
+                lvl = 1 if ratio <= 0.25 else (2 if ratio <= 0.5 else (3 if ratio <= 0.75 else 4))
+            rects.append(
+                f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{palette[lvl]}" />'
+            )
+
+    width = max(860, origin_x + num_weeks * step + 28)
+    height = 248
+
+    legend_x_start = width - 165
+    legend_boxes = []
+    for idx_c, col in enumerate(palette):
+        legend_boxes.append(
+            f'<rect x="{legend_x_start + 34 + idx_c * 14}" y="185" width="11" height="11" rx="2" fill="{col}" />'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+  <rect x="0" y="0" width="{width}" height="{height}" rx="10" fill="#0d1117" stroke="#30363d" />
+  <circle cx="22" cy="20" r="6" fill="#ff5f56" />
+  <circle cx="40" cy="20" r="6" fill="#ffbd2e" />
+  <circle cx="58" cy="20" r="6" fill="#27c93f" />
+  <text x="{width/2}" y="24" text-anchor="middle" fill="#8b949e" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{user_esc}@github: ~/contributions --graph</text>
+  <line x1="0" y1="38" x2="{width}" y2="38" stroke="#21262d" />
+
+  {"".join(month_labels)}
+  <text x="24" y="{origin_y + step + 9}" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Mon</text>
+  <text x="24" y="{origin_y + 3*step + 9}" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Wed</text>
+  <text x="24" y="{origin_y + 5*step + 9}" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Fri</text>
+
+  {"".join(rects)}
+
+  <text x="{legend_x_start}" y="194" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Less</text>
+  {"".join(legend_boxes)}
+  <text x="{legend_x_start + 34 + 5*14 + 4}" y="194" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">More</text>
+
+  <text x="24" y="214" fill="#e6edf3" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"><tspan fill="#3fb950" font-weight="700">{m["total_contrib"]}</tspan> contributions in the last year</text>
+  <text x="{width - 24}" y="214" text-anchor="end" fill="#8b949e" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(m["date_start"])} \u2192 {html.escape(m["date_end"])}</text>
+
+  <text x="24" y="233" fill="#8b949e" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">current streak <tspan fill="#39d353" font-weight="700">{m["current_streak"]}</tspan> days \u00b7 longest <tspan fill="#39d353" font-weight="700">{m["longest_streak"]}</tspan> days</text>
+  <text x="{width - 24}" y="233" text-anchor="end" fill="#8b949e" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">best day <tspan fill="#39d353" font-weight="700">{m["best_day_cnt"]}</tspan> on {html.escape(m["best_day_iso"])}</text>
+</svg>
+"""
+
 def main():
     _, days = fetch_calendar()
     metrics = compute_metrics(days)
-    svg = render_svg(metrics)
     with open("stats.svg", "w", encoding="utf-8") as f:
-        f.write(svg)
+        f.write(render_stats_svg(metrics))
+    with open("contrib-heatmap.svg", "w", encoding="utf-8") as f:
+        f.write(render_heatmap_svg(metrics))
 
 if __name__ == "__main__":
     main()
