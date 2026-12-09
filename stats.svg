@@ -1,45 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="740" height="500" viewBox="0 0 740 500">
-  <rect x="0" y="0" width="740" height="500" rx="10" fill="#0d1117" stroke="#30363d" />
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="510" viewBox="0 0 740 510">
+  <rect x="0.5" y="0.5" width="739" height="509" rx="10" fill="#0d1117" stroke="#30363d" />
   <circle cx="22" cy="20" r="6" fill="#ff5f56" />
   <circle cx="40" cy="20" r="6" fill="#ffbd2e" />
   <circle cx="58" cy="20" r="6" fill="#27c93f" />
   <text x="370" y="24" text-anchor="middle" fill="#8b949e" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">jangirgrv@github: ~ $ ./stats.sh</text>
   <line x1="0" y1="38" x2="740" y2="38" stroke="#21262d" />
 
-  <rect x="18" y="52" width="344" height="96" rx="8" fill="#161b22" stroke="#30363d" />
+  <rect x="18" y="52" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
   <text x="32" y="74" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ current streak</text>
-  <text x="32" y="112" fill="#3fb950" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1</text>
-  <text x="72" y="112" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">days</text>
-  <text x="32" y="135" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">—</text>
+  <text x="32" y="113" fill="#3fb950" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1</text>
+  <text x="60" y="113" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">days</text>
+  <text x="32" y="137" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">—</text>
 
-  <rect x="378" y="52" width="344" height="96" rx="8" fill="#161b22" stroke="#30363d" />
+  <rect x="378" y="52" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
   <text x="392" y="74" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ longest streak</text>
-  <text x="392" y="112" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">2</text>
-  <text x="444" y="112" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">days</text>
-  <text x="392" y="135" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Nov 24 — Nov 25</text>
+  <text x="392" y="113" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">2</text>
+  <text x="420" y="113" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">days</text>
+  <text x="392" y="137" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Nov 24 — Nov 25</text>
 
-  <rect x="18" y="160" width="344" height="96" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="32" y="182" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ contributions</text>
-  <text x="32" y="220" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">10</text>
-  <text x="32" y="243" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">in the last year</text>
+  <rect x="18" y="162" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="32" y="184" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ contributions</text>
+  <text x="32" y="223" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">14</text>
+  <text x="32" y="247" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">in the last year</text>
 
-  <rect x="378" y="160" width="344" height="96" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="392" y="182" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ active days</text>
-  <text x="392" y="220" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">3</text>
-  <text x="442" y="220" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">/ 367</text>
-  <text x="392" y="243" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1% of the year</text>
+  <rect x="378" y="162" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="392" y="184" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ active days</text>
+  <text x="392" y="223" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">4</text>
+  <text x="420" y="223" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">/ 367</text>
+  <text x="392" y="247" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1% of the year</text>
 
-  <rect x="18" y="268" width="344" height="96" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="32" y="290" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ best day</text>
-  <text x="32" y="328" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">5</text>
-  <text x="32" y="351" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Dec 9</text>
+  <rect x="18" y="272" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="32" y="294" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ best day</text>
+  <text x="32" y="333" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">8</text>
+  <text x="32" y="357" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Dec 9</text>
 
-  <rect x="378" y="268" width="344" height="96" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="392" y="290" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ avg / active day</text>
-  <text x="392" y="328" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">3.3</text>
-  <text x="392" y="351" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">contributions</text>
+  <rect x="378" y="272" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="392" y="294" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ avg / active day</text>
+  <text x="392" y="333" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">3.5</text>
+  <text x="392" y="357" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">contributions</text>
 
-  <rect x="18" y="376" width="704" height="108" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="32" y="396" fill="#8b949e" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ contributions / month</text>
-  <rect x="34" y="442" width="24" height="3" rx="3" fill="#21262d" /><text x="46.0" y="463" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">J</text><rect x="92" y="442" width="24" height="3" rx="3" fill="#21262d" /><text x="104.0" y="463" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">F</text><rect x="150" y="442" width="24" height="3" rx="3" fill="#21262d" /><text x="162.0" y="463" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">M</text><rect x="208" y="442" width="24" height="3" rx="3" fill="#21262d" /><text x="220.0" y="463" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">A</text><rect x="266" y="442" width="24" height="3" rx="3" fill="#21262d" /><text x="278.0" y="463" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">M</text><rect x="324" y="442" width="24" height="3" rx="3" fill="#21262d" /><text x="336.0" y="463" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">J</text><rect x="382" y="442" width="24" height="3" rx="3" fill="#21262d" /><text x="394.0" y="463" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">J</text><rect x="440" y="442" width="24" height="3" rx="3" fill="#21262d" /><text x="452.0" y="463" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">A</text><rect x="498" y="442" width="24" height="3" rx="3" fill="#21262d" /><text x="510.0" y="463" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">S</text><rect x="556" y="442" width="24" height="3" rx="3" fill="#21262d" /><text x="568.0" y="463" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">O</text><rect x="614" y="360" width="24" height="85" rx="3" fill="#3fb950" /><text x="626.0" y="354" text-anchor="middle" fill="#e6edf3" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">5</text><text x="626.0" y="463" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">N</text><rect x="672" y="360" width="24" height="85" rx="3" fill="#3fb950" /><text x="684.0" y="354" text-anchor="middle" fill="#e6edf3" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">5</text><text x="684.0" y="463" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">D</text>
+  <rect x="18" y="382" width="704" height="112" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="32" y="402" fill="#8b949e" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ contributions / month</text>
+  <rect x="36.0" y="449" width="24" height="3" rx="3" fill="#21262d" /><text x="48.0" y="470" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">J</text><rect x="93.5" y="449" width="24" height="3" rx="3" fill="#21262d" /><text x="105.5" y="470" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">F</text><rect x="151.0" y="449" width="24" height="3" rx="3" fill="#21262d" /><text x="163.0" y="470" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">M</text><rect x="208.5" y="449" width="24" height="3" rx="3" fill="#21262d" /><text x="220.5" y="470" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">A</text><rect x="266.0" y="449" width="24" height="3" rx="3" fill="#21262d" /><text x="278.0" y="470" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">M</text><rect x="323.5" y="449" width="24" height="3" rx="3" fill="#21262d" /><text x="335.5" y="470" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">J</text><rect x="381.0" y="442" width="24" height="10" rx="3" fill="#3fb950" /><text x="393.0" y="436" text-anchor="middle" fill="#e6edf3" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1</text><text x="393.0" y="470" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">J</text><rect x="438.5" y="449" width="24" height="3" rx="3" fill="#21262d" /><text x="450.5" y="470" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">A</text><rect x="496.0" y="449" width="24" height="3" rx="3" fill="#21262d" /><text x="508.0" y="470" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">S</text><rect x="553.5" y="449" width="24" height="3" rx="3" fill="#21262d" /><text x="565.5" y="470" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">O</text><rect x="611.0" y="400" width="24" height="52" rx="3" fill="#3fb950" /><text x="623.0" y="394" text-anchor="middle" fill="#e6edf3" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">5</text><text x="623.0" y="470" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">N</text><rect x="668.5" y="368" width="24" height="84" rx="3" fill="#3fb950" /><text x="680.5" y="362" text-anchor="middle" fill="#e6edf3" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">8</text><text x="680.5" y="470" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">D</text>
 </svg>

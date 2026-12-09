@@ -151,11 +151,11 @@ def render_stats_svg(m):
     user_esc = html.escape(USERNAME)
     bars_svg = []
     max_val = max([x[2] for x in m["months"]] + [1])
-    start_x = 34
-    step_x = 58
+    start_x = 36
+    step_x = 57.5
     bar_w = 24
-    base_y = 445
-    max_h = 85
+    base_y = 452
+    max_h = 84
 
     for i, (_, label, val) in enumerate(m["months"]):
         bx = start_x + i * step_x
@@ -167,55 +167,64 @@ def render_stats_svg(m):
         )
         if val > 0:
             bars_svg.append(
-                f'<text x="{bx + bar_w/2}" y="{by - 6}" text-anchor="middle" fill="#e6edf3" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{val}</text>'
+                f'<text x="{bx + bar_w/2:.1f}" y="{by - 6}" text-anchor="middle" fill="#e6edf3" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{val}</text>'
             )
         bars_svg.append(
-            f'<text x="{bx + bar_w/2}" y="{base_y + 18}" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(label)}</text>'
+            f'<text x="{bx + bar_w/2:.1f}" y="{base_y + 18}" text-anchor="middle" fill="#8b949e" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(label)}</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="740" height="500" viewBox="0 0 740 500">
-  <rect x="0" y="0" width="740" height="500" rx="10" fill="#0d1117" stroke="#30363d" />
+    cur_str_len = len(str(m["current_streak"]))
+    cur_unit_x = 32 + cur_str_len * 20 + 8
+
+    long_str_len = len(str(m["longest_streak"]))
+    long_unit_x = 392 + long_str_len * 20 + 8
+
+    act_str_len = len(str(m["active_days"]))
+    act_unit_x = 392 + act_str_len * 20 + 8
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="740" height="510" viewBox="0 0 740 510">
+  <rect x="0.5" y="0.5" width="739" height="509" rx="10" fill="#0d1117" stroke="#30363d" />
   <circle cx="22" cy="20" r="6" fill="#ff5f56" />
   <circle cx="40" cy="20" r="6" fill="#ffbd2e" />
   <circle cx="58" cy="20" r="6" fill="#27c93f" />
   <text x="370" y="24" text-anchor="middle" fill="#8b949e" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{user_esc}@github: ~ $ ./stats.sh</text>
   <line x1="0" y1="38" x2="740" y2="38" stroke="#21262d" />
 
-  <rect x="18" y="52" width="344" height="96" rx="8" fill="#161b22" stroke="#30363d" />
+  <rect x="18" y="52" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
   <text x="32" y="74" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ current streak</text>
-  <text x="32" y="112" fill="#3fb950" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["current_streak"]}</text>
-  <text x="72" y="112" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">days</text>
-  <text x="32" y="135" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">\u2014</text>
+  <text x="32" y="113" fill="#3fb950" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["current_streak"]}</text>
+  <text x="{cur_unit_x}" y="113" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">days</text>
+  <text x="32" y="137" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">\u2014</text>
 
-  <rect x="378" y="52" width="344" height="96" rx="8" fill="#161b22" stroke="#30363d" />
+  <rect x="378" y="52" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
   <text x="392" y="74" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ longest streak</text>
-  <text x="392" y="112" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["longest_streak"]}</text>
-  <text x="444" y="112" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">days</text>
-  <text x="392" y="135" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(m["longest_range"])}</text>
+  <text x="392" y="113" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["longest_streak"]}</text>
+  <text x="{long_unit_x}" y="113" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">days</text>
+  <text x="392" y="137" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(m["longest_range"])}</text>
 
-  <rect x="18" y="160" width="344" height="96" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="32" y="182" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ contributions</text>
-  <text x="32" y="220" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["total_contrib"]}</text>
-  <text x="32" y="243" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">in the last year</text>
+  <rect x="18" y="162" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="32" y="184" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ contributions</text>
+  <text x="32" y="223" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["total_contrib"]}</text>
+  <text x="32" y="247" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">in the last year</text>
 
-  <rect x="378" y="160" width="344" height="96" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="392" y="182" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ active days</text>
-  <text x="392" y="220" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["active_days"]}</text>
-  <text x="442" y="220" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">/ {m["total_days"]}</text>
-  <text x="392" y="243" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["active_pct"]}% of the year</text>
+  <rect x="378" y="162" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="392" y="184" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ active days</text>
+  <text x="392" y="223" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["active_days"]}</text>
+  <text x="{act_unit_x}" y="223" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">/ {m["total_days"]}</text>
+  <text x="392" y="247" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["active_pct"]}% of the year</text>
 
-  <rect x="18" y="268" width="344" height="96" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="32" y="290" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ best day</text>
-  <text x="32" y="328" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["best_day_cnt"]}</text>
-  <text x="32" y="351" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(m["best_day_date"])}</text>
+  <rect x="18" y="272" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="32" y="294" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ best day</text>
+  <text x="32" y="333" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["best_day_cnt"]}</text>
+  <text x="32" y="357" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(m["best_day_date"])}</text>
 
-  <rect x="378" y="268" width="344" height="96" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="392" y="290" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ avg / active day</text>
-  <text x="392" y="328" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(m["avg_active"])}</text>
-  <text x="392" y="351" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">contributions</text>
+  <rect x="378" y="272" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="392" y="294" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ avg / active day</text>
+  <text x="392" y="333" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(m["avg_active"])}</text>
+  <text x="392" y="357" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">contributions</text>
 
-  <rect x="18" y="376" width="704" height="108" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="32" y="396" fill="#8b949e" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ contributions / month</text>
+  <rect x="18" y="382" width="704" height="112" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="32" y="402" fill="#8b949e" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ contributions / month</text>
   {"".join(bars_svg)}
 </svg>
 """
@@ -228,7 +237,6 @@ def render_heatmap_svg(m):
 
     first_dt = datetime.datetime.strptime(m["filtered_days"][0][0], "%Y-%m-%d").date()
     last_dt = datetime.datetime.strptime(m["filtered_days"][-1][0], "%Y-%m-%d").date()
-    # Align start to Sunday
     offset_sun = (first_dt.weekday() + 1) % 7
     grid_start = first_dt - datetime.timedelta(days=offset_sun)
     total_days_span = (last_dt - grid_start).days + 1
@@ -282,7 +290,7 @@ def render_heatmap_svg(m):
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
-  <rect x="0" y="0" width="{width}" height="{height}" rx="10" fill="#0d1117" stroke="#30363d" />
+  <rect x="0.5" y="0.5" width="{width-1}" height="{height-1}" rx="10" fill="#0d1117" stroke="#30363d" />
   <circle cx="22" cy="20" r="6" fill="#ff5f56" />
   <circle cx="40" cy="20" r="6" fill="#ffbd2e" />
   <circle cx="58" cy="20" r="6" fill="#27c93f" />
