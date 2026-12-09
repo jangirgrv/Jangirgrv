@@ -154,8 +154,8 @@ def render_stats_svg(m):
     start_x = 36
     step_x = 57.5
     bar_w = 24
-    base_y = 452
-    max_h = 84
+    base_y = 470
+    max_h = 52
 
     for i, (_, label, val) in enumerate(m["months"]):
         bx = start_x + i * step_x
