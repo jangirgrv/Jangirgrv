@@ -154,8 +154,8 @@ def render_stats_svg(m):
     start_x = 36
     step_x = 57.5
     bar_w = 24
-    base_y = 532
-    max_h = 92
+    base_y = 632
+    max_h = 112
 
     for i, (_, label, val) in enumerate(m["months"]):
         bx = start_x + i * step_x
@@ -182,49 +182,49 @@ def render_stats_svg(m):
     act_str_len = len(str(m["active_days"]))
     act_unit_x = 392 + act_str_len * 20 + 8
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="740" height="580" viewBox="0 0 740 580">
-  <rect x="0.5" y="0.5" width="739" height="579" rx="10" fill="#0d1117" stroke="#30363d" />
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="740" height="682" viewBox="0 0 740 682">
+  <rect x="0.5" y="0.5" width="739" height="681" rx="10" fill="#0d1117" stroke="#30363d" />
   <circle cx="22" cy="20" r="6" fill="#ff5f56" />
   <circle cx="40" cy="20" r="6" fill="#ffbd2e" />
   <circle cx="58" cy="20" r="6" fill="#27c93f" />
   <text x="370" y="24" text-anchor="middle" fill="#8b949e" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{user_esc}@github: ~ $ ./stats.sh</text>
   <line x1="0" y1="38" x2="740" y2="38" stroke="#21262d" />
 
-  <rect x="18" y="52" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="32" y="74" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ current streak</text>
-  <text x="32" y="113" fill="#3fb950" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["current_streak"]}</text>
-  <text x="{cur_unit_x}" y="113" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">days</text>
-  <text x="32" y="137" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">\u2014</text>
+  <rect x="18" y="54" width="344" height="104" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="32" y="77" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ current streak</text>
+  <text x="32" y="117" fill="#3fb950" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["current_streak"]}</text>
+  <text x="{cur_unit_x}" y="117" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">days</text>
+  <text x="32" y="143" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">\u2014</text>
 
-  <rect x="378" y="52" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="392" y="74" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ longest streak</text>
-  <text x="392" y="113" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["longest_streak"]}</text>
-  <text x="{long_unit_x}" y="113" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">days</text>
-  <text x="392" y="137" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(m["longest_range"])}</text>
+  <rect x="378" y="54" width="344" height="104" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="392" y="77" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ longest streak</text>
+  <text x="392" y="117" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["longest_streak"]}</text>
+  <text x="{long_unit_x}" y="117" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">days</text>
+  <text x="392" y="143" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(m["longest_range"])}</text>
 
-  <rect x="18" y="162" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="32" y="184" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ contributions</text>
-  <text x="32" y="223" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["total_contrib"]}</text>
-  <text x="32" y="247" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">in the last year</text>
+  <rect x="18" y="170" width="344" height="104" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="32" y="193" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ contributions</text>
+  <text x="32" y="233" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["total_contrib"]}</text>
+  <text x="32" y="259" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">in the last year</text>
 
-  <rect x="378" y="162" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="392" y="184" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ active days</text>
-  <text x="392" y="223" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["active_days"]}</text>
-  <text x="{act_unit_x}" y="223" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">/ {m["total_days"]}</text>
-  <text x="392" y="247" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["active_pct"]}% of the year</text>
+  <rect x="378" y="170" width="344" height="104" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="392" y="193" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ active days</text>
+  <text x="392" y="233" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["active_days"]}</text>
+  <text x="{act_unit_x}" y="233" fill="#8b949e" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">/ {m["total_days"]}</text>
+  <text x="392" y="259" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["active_pct"]}% of the year</text>
 
-  <rect x="18" y="272" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="32" y="294" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ best day</text>
-  <text x="32" y="333" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["best_day_cnt"]}</text>
-  <text x="32" y="357" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(m["best_day_date"])}</text>
+  <rect x="18" y="286" width="344" height="104" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="32" y="309" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ best day</text>
+  <text x="32" y="349" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{m["best_day_cnt"]}</text>
+  <text x="32" y="375" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(m["best_day_date"])}</text>
 
-  <rect x="378" y="272" width="344" height="98" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="392" y="294" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ avg / active day</text>
-  <text x="392" y="333" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(m["avg_active"])}</text>
-  <text x="392" y="357" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">contributions</text>
+  <rect x="378" y="286" width="344" height="104" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="392" y="309" fill="#8b949e" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ avg / active day</text>
+  <text x="392" y="349" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(m["avg_active"])}</text>
+  <text x="392" y="375" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">contributions</text>
 
-  <rect x="18" y="382" width="704" height="178" rx="8" fill="#161b22" stroke="#30363d" />
-  <text x="32" y="402" fill="#8b949e" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ contributions / month</text>
+  <rect x="18" y="402" width="704" height="262" rx="8" fill="#161b22" stroke="#30363d" />
+  <text x="32" y="424" fill="#8b949e" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ contributions / month</text>
   {"".join(bars_svg)}
 </svg>
 """
