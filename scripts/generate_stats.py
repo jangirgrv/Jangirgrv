@@ -154,8 +154,8 @@ def render_stats_svg(m):
     start_x = 36
     step_x = 57.5
     bar_w = 24
-    base_y = 470
-    max_h = 52
+    base_y = 532
+    max_h = 92
 
     for i, (_, label, val) in enumerate(m["months"]):
         bx = start_x + i * step_x
@@ -182,8 +182,8 @@ def render_stats_svg(m):
     act_str_len = len(str(m["active_days"]))
     act_unit_x = 392 + act_str_len * 20 + 8
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="740" height="510" viewBox="0 0 740 510">
-  <rect x="0.5" y="0.5" width="739" height="509" rx="10" fill="#0d1117" stroke="#30363d" />
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="740" height="580" viewBox="0 0 740 580">
+  <rect x="0.5" y="0.5" width="739" height="579" rx="10" fill="#0d1117" stroke="#30363d" />
   <circle cx="22" cy="20" r="6" fill="#ff5f56" />
   <circle cx="40" cy="20" r="6" fill="#ffbd2e" />
   <circle cx="58" cy="20" r="6" fill="#27c93f" />
@@ -223,7 +223,7 @@ def render_stats_svg(m):
   <text x="392" y="333" fill="#e6edf3" font-size="30" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{html.escape(m["avg_active"])}</text>
   <text x="392" y="357" fill="#6e7681" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">contributions</text>
 
-  <rect x="18" y="382" width="704" height="112" rx="8" fill="#161b22" stroke="#30363d" />
+  <rect x="18" y="382" width="704" height="178" rx="8" fill="#161b22" stroke="#30363d" />
   <text x="32" y="402" fill="#8b949e" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">$ contributions / month</text>
   {"".join(bars_svg)}
 </svg>
