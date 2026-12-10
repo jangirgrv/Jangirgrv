@@ -1,4 +1,4 @@
-<h2 align="center"><code>jangirgrv@github ~ $ whoami</code></h2>
+<h2 align="center"><code>jangirgrv@github ~ $ whoami Gaurav Jangir</code></h2>
 
 <table>
   <tr>
